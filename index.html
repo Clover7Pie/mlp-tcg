@@ -465,7 +465,7 @@ function fitNoScrollRow(row,w,h){if(!row||w<=0||h<=0||!row.children.length)retur
  const fixed=[...row.children].filter(n=>!n.hidden&&!n.matches('.battleCard,.opponentHandRow')&&getComputedStyle(n).display!=='none');
  const gap=parseFloat(getComputedStyle(row).columnGap)||3;
  const block=row.closest('.boardBlock'),zone=block?.classList.contains('zoneBrowser'),popup=row.classList.contains('publicRevealBody');
- const prefWidth=popup?120:Math.max(54,Math.min(140,parseFloat(getComputedStyle(row).getPropertyValue('--battle-width'))||cards[0]?.getBoundingClientRect().width||80));
+ const sample=cards.find(n=>n.classList.contains('battleCard'));if(sample){sample.removeAttribute('data-fit-hidden');sample.style.removeProperty('width');sample.style.removeProperty('flex')}const prefWidth=popup?120:Math.max(54,Math.min(140,sample?.getBoundingClientRect().width||parseFloat(getComputedStyle(row).getPropertyValue('--battle-width'))||80));
  const fixedW=fixed.reduce((sum,n)=>sum+n.getBoundingClientRect().width+gap,0),available=Math.max(1,w-fixedW);
  const backs=cards.length>0&&cards.every(n=>n.classList.contains('opponentHandCard'));
  const preferred=backs?Math.min(prefWidth,Math.max(24,h*744/1039)):prefWidth;
